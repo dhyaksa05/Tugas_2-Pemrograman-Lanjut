@@ -1,13 +1,30 @@
 import java.util.Scanner;
 
+
 class CoffeeShop {
 
+    /**
+     * Konstanta untuk opsi keluar dari program
+     */
     public static final int EXIT_OPTION = 0;
+
+    /**
+     * Konstanta untuk pilihan menu minimum
+     */
     public static final int MIN_MENU = 1;
+
+    /**
+     * Konstanta untuk pilihan menu maksimum
+     */
     public static final int MAX_MENU = 5;
 
-
-
+    /**
+     * Method utama untuk menjalankan program Coffee Shop.
+     * Menampilkan menu, menerima input pengguna, menghitung total pembelian,
+     * dan memproses pembayaran.
+     *
+     * @param args argumen command line (tidak digunakan)
+     */
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         //Extract Method
@@ -62,7 +79,13 @@ class CoffeeShop {
 
         sc.close();
     }
-
+    /**
+     * Inisialisasi array MenuItem dengan 5 menu minuman coffee shop.
+     * Method ini menerapkan refactoring technique "Extract Method" untuk
+     * memisahkan logika inisialisasi menu dari method main.
+     *
+     * @return array MenuItem yang berisi menu minuman
+     */
     private static MenuItem[] initializeMenu() {
         MenuItem[] menu = {
                 new MenuItem("Espresso", 15000),
