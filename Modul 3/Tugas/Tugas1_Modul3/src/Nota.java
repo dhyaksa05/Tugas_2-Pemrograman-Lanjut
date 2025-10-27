@@ -38,18 +38,15 @@ class Nota {
 
     int hitungGrandTotal() {
         int total = hitungTotal();
-                int pajak = hitungPajak();
-                int grandTotal = total + pajak;
-                return grandTotal;
+        int pajak = hitungPajak();
+        int grandTotal = total + pajak;
+        return grandTotal;
     }
 
     void cetak() {
-        System.out.println("\n========================================");
         System.out.println("      RESTORAN SEDERHANA");
-        System.out.println("========================================");
         System.out.println("Nama    : " + namaPelanggan);
         System.out.println("No Meja : " + noMeja);
-        System.out.println("========================================");
         System.out.println("PESANAN:");
 
         for (Pesanan p : listPesanan) {
@@ -57,11 +54,8 @@ class Nota {
                     p.menu.nama, p.jumlah, p.menu.harga, p.hitungSubtotal());
         }
 
-        System.out.println("========================================");
         System.out.printf("Subtotal        : Rp %,10d\n", hitungTotal());
         System.out.printf("Pajak 10%%       : Rp %,10d\n", hitungPajak());
-        System.out.println("========================================");
         System.out.printf("TOTAL BAYAR     : Rp %,10d\n", hitungGrandTotal());
-        System.out.println("========================================\n");
     }
 }
